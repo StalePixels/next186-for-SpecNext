@@ -1,0 +1,7 @@
+# Next186 for SpecNext: the PC's own timing on the KS1 (Issue 2). The shell has the
+# pins and the clocks.
+#
+# The CPU's registers load at most every second clock, so their paths have two bus
+# clocks (cpu_mem.v).
+INST "*/cpu_unit/cpu/*" TNM = FFS "TNM_CPU";
+TIMESPEC "TS_CPU" = FROM "TNM_CPU" 40 ns;

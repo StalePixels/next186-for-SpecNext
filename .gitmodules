@@ -1,0 +1,9 @@
+[submodule "framework"]
+	path = framework
+	url = https://github.com/StalePixels/next-fpga-framework.git
+[submodule "upstream/next186"]
+	path = upstream/next186
+	url = https://github.com/gyurco/Next186.git
+[submodule "common"]
+	path = common
+	url = https://github.com/StalePixels/dos-for-SpecNext.git
