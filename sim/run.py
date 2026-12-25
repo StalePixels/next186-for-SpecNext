@@ -14,6 +14,7 @@ import asm, progs
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 RTL = os.path.join(HERE, '..', 'rtl')
+CPU = os.path.join(HERE, '..', 'upstream', 'next186', 'rtl', 'Next186')
 ARGS = [a for a in sys.argv[1:] if a[0] != '-']
 WORK = os.path.abspath(ARGS[0])
 SPLIT = os.environ.get('SPLIT', os.path.join(HERE, 'local.py'))
@@ -73,6 +74,8 @@ def main():
             shutil.rmtree(d, ignore_errors=True)
             shutil.copytree(RTL, d)
             p = os.path.join(d, file)
+            if not os.path.exists(p):
+                shutil.copy(os.path.join(CPU, file), p)
             with open(p, encoding='latin1') as f:
                 s = f.read()
             assert s.count(old) == 1, what

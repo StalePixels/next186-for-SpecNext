@@ -1,11 +1,13 @@
 #!/bin/bash
 # build.sh <out-dir> [cpu_mem parameter=value ...] : the test bench as <out-dir>/tb
-# RTL=<dir> takes the files of rtl/ from another folder. Needs Verilator.
+# RTL=<dir> takes the files of rtl/ from another folder, and next186_biu.v too when it
+# is there. Needs Verilator.
 set -e
 cd "$(dirname "$0")"
 OUT=$1; shift; mkdir -p "$OUT"; OUT=$(cd "$OUT" && pwd)
-RTL=${RTL:-../rtl}; UP=../upstream/next186/rtl/Next186
-CPU="$RTL/unit186.v $RTL/next186_biu.v $RTL/Next186_CPU.v $UP/Next186_ALU.v $UP/Next186_Regs.v $RTL/page_map.v"
+RTL=${RTL:-../rtl}; UP=../upstream/next186/rtl
+BIU=$RTL/next186_biu.v; [ -f "$BIU" ] || BIU=$UP/Next186/next186_biu.v
+CPU="$UP/unit186.v $BIU $UP/Next186/Next186_CPU.v $UP/Next186/Next186_ALU.v $UP/Next186/Next186_Regs.v $RTL/page_map.v"
 G=; for p in "$@"; do G="$G -G$p"; done
 # -Wno-lint and -Wno-style: the CPU's files have many width and style notes
 V="verilator --cc -O3 --public-flat-rw -Wno-fatal -Wno-lint -Wno-style --x-initial unique -CFLAGS -O2"

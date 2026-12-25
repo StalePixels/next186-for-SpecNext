@@ -21,7 +21,7 @@ verilator --cc --exe --build -j 4 -O3 --x-assign fast --x-initial unique --publi
   -Wno-fatal -Wno-lint -Wno-style -Wno-TIMESCALEMOD -Wno-UNOPTFLAT $G --Mdir "$OUT/pc.dir" --top-module pc -o ../pc \
   -CFLAGS "-O3 -march=native $C" -LDFLAGS -lz -I$RTL $RTL/pc.v $RTL/vga_card.v $RTL/timer.v $RTL/kbd_mouse.v \
   $RTL/ps2_port.v $RTL/sd_port.v $RTL/cpu_mem.v $RTL/mem_cache.v $RTL/sram_share.v \
-  $RTL/video_fetch.v $RTL/page_map.v $RTL/unit186.v $RTL/next186_biu.v $RTL/Next186_CPU.v \
+  $RTL/video_fetch.v $RTL/page_map.v $UP/unit186.v $UP/Next186/next186_biu.v $UP/Next186/Next186_CPU.v \
   $UP/Next186/Next186_ALU.v $UP/Next186/Next186_Regs.v $UP/PIC_8259.v $RTL/opl3/opl3.v pc.cpp \
   > "$OUT/build.log" 2>&1 || { tail -30 "$OUT/build.log"; exit 1; }
 # the program reads these from the folder where it is

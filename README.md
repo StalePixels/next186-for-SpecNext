@@ -96,15 +96,17 @@ git clone --recurse-submodules https://github.com/StalePixels/next186-for-SpecNe
 
 | Folder | Contents |
 |---|---|
-| `rtl/` | The PC |
-| `bios/` | The BIOS, and the credits |
+| `rtl/` | The parts of the PC that this project adds |
+| `bios/` | The BIOS image, the parts of the BIOS that this project adds, and the credits |
 | `core/` | The build description for the framework. `core.ini` is the KS1, `ks2.ini` and `ks3.ini` change it for the other boards, and `hdmi.ini` for the compatibility build |
 | `docs/` | `hardware.md`: the hardware as software sees it |
 | `sim/` | Test benches |
 | `spun/` | The script that makes the package for SPUN, the Next's package manager |
 | `common/` | Submodule with the FreeDOS files, never edited here |
 | `framework/` | Submodule with the shell, never edited here |
-| `upstream/next186` | Submodule with the CPU, never edited here |
+| `upstream/next186` | Submodule with the CPU and the rest of the BIOS, never edited here |
+
+`upstream/next186` is [Next186](https://github.com/gyurco/Next186), from the branch `specnext` of [our fork](https://github.com/StalePixels/Next186). The fork has the versions of the CPU files and the BIOS for the Next.
 
 ## Build
 

@@ -8,6 +8,7 @@ cd "$(dirname "$0")/.."
 VERSION=2.16.03
 SHA256=1412a1c760bbd05db026b6c0d1657affd6631cd0a63cddb6f73cc6d4aa616148
 OUT=$PWD/build/bios
+SRC=upstream/next186/186Code/BIOS
 mkdir -p "$OUT"
 if [ -z "$NASM" ]; then
     NASM=$OUT/nasm-$VERSION/nasm
@@ -28,7 +29,7 @@ END
 fi
 case $("$NASM" -v) in "NASM version $VERSION"*) ;; *) echo "$NASM is not version $VERSION" >&2; exit 1 ;; esac
 
-"$NASM" -f bin -Werror -i bios/ -i common/boot/ -o "$OUT/bios.raw" -l "$OUT/bios.lst" bios/bios.asm
+"$NASM" -f bin -Werror -i "$SRC/" -i bios/ -i common/boot/ -o "$OUT/bios.raw" -l "$OUT/bios.lst" "$SRC/bios.asm"
 python3 - "$OUT/bios.raw" bios/bios.bin <<'END'
 import sys
 data = bytearray(open(sys.argv[1], "rb").read())

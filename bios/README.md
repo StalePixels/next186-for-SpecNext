@@ -4,6 +4,8 @@
 
 `./build.sh` makes `bios.bin` again, byte for byte. It needs Python 3, and a C compiler for the first run, when it downloads and builds NASM 2.16.03. A build of the core needs no assembler, because `bios.bin` is in the repository.
 
+The files that come from the BIOS of the Next186 SoC are in `upstream/next186/186Code/BIOS/`: `bios.asm`, `video.inc`, `palette.inc`, `keyboard.inc` and `mouse.inc`. The others are in this folder.
+
 | File | Contents |
 |---|---|
 | `bios.asm` | Start, timer, INT 11h, 12h, 15h and 1Ah |
