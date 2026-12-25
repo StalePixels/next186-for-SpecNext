@@ -106,7 +106,7 @@ git clone --recurse-submodules https://github.com/StalePixels/next186-for-SpecNe
 | `framework/` | Submodule with the shell, never edited here |
 | `upstream/next186` | Submodule with the CPU and the rest of the BIOS, never edited here |
 
-`upstream/next186` is [Next186](https://github.com/gyurco/Next186), from the branch `specnext` of [our fork](https://github.com/StalePixels/Next186). The fork has the versions of the CPU files and the BIOS for the Next.
+`upstream/next186` is [Next186](https://github.com/gyurco/Next186), from the branch `specnext` of [our fork](https://github.com/StalePixels/next186-soc-for-SpecNext). The fork has the versions of the CPU files and the BIOS for the Next.
 
 ## Build
 

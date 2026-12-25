@@ -14,7 +14,7 @@ The files that come from the BIOS of the Next186 SoC are in `upstream/next186/18
 | `keyboard.inc` | INT 09h and 16h |
 | `mouse.inc` | PS/2 mouse, INT 15h function C2h |
 | `disk.inc` | SD card, INT 13h. It uses nothing of the other files, and its first lines say how to use it |
-| `boot.inc` | Finds and loads `KERNEL.SYS`, with `common/boot/fat32lba.inc` |
+| `boot.inc` | Finds and loads `KERNEL.SYS`, with `common/third_party/freedos-kernel/boot/fat32lba.inc` |
 
 `docs/hardware.md` describes the hardware that it uses.
 

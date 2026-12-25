@@ -29,7 +29,8 @@ END
 fi
 case $("$NASM" -v) in "NASM version $VERSION"*) ;; *) echo "$NASM is not version $VERSION" >&2; exit 1 ;; esac
 
-"$NASM" -f bin -Werror -i "$SRC/" -i bios/ -i common/boot/ -o "$OUT/bios.raw" -l "$OUT/bios.lst" "$SRC/bios.asm"
+"$NASM" -f bin -Werror -i "$SRC/" -i bios/ -i common/third_party/freedos-kernel/boot/ \
+    -o "$OUT/bios.raw" -l "$OUT/bios.lst" "$SRC/bios.asm"
 python3 - "$OUT/bios.raw" bios/bios.bin <<'END'
 import sys
 data = bytearray(open(sys.argv[1], "rb").read())

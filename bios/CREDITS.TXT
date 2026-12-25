@@ -35,7 +35,7 @@ The framework that the core runs on has its notices in NOTICES.TXT.
 ------------------------------------------------------------------------
 bios.bin
 
-The BIOS as a whole is under the GPL, version 3. Its source is in bios/, upstream/next186/186Code/BIOS/ and common/boot/ of the core's source.
+The BIOS as a whole is under the GPL, version 3. Its source is in bios/, upstream/next186/186Code/BIOS/ and common/third_party/freedos-kernel/boot/ of the core's source.
 
 BIOS_Next186.asm
     Copyright (C) 2013 Nicolae Dumitrache, with changes by Gyorgy Szombathelyi

@@ -3,7 +3,7 @@
 	url = https://github.com/StalePixels/next-fpga-framework.git
 [submodule "upstream/next186"]
 	path = upstream/next186
-	url = https://github.com/StalePixels/Next186.git
+	url = https://github.com/StalePixels/next186-soc-for-SpecNext.git
 [submodule "common"]
 	path = common
 	url = https://github.com/StalePixels/dos-for-SpecNext.git
