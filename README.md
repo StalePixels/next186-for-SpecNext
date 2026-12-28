@@ -101,6 +101,7 @@ git clone --recurse-submodules https://github.com/StalePixels/next186-for-SpecNe
 | `core/` | The build description for the framework. `core.ini` is the KS1, `ks2.ini` and `ks3.ini` change it for the other boards, and `hdmi.ini` for the compatibility build |
 | `docs/` | `hardware.md`: the hardware as software sees it |
 | `sim/` | Test benches |
+| `art/` | The core's picture in the Next's core menu, and the script that draws it (it needs Pillow) |
 | `spun/` | The script that makes the package for SPUN, the Next's package manager |
 | `common/` | Submodule with the FreeDOS files, never edited here |
 | `framework/` | Submodule with the shell, never edited here |

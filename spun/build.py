@@ -25,7 +25,7 @@ HERE = pathlib.Path(__file__).resolve().parent
 TOP = HERE.parent
 CORE_FILES = ("core.bit", "core2.bit", "core3.bit",
               "core-compat.bit", "core2-compat.bit", "core3-compat.bit",
-              "core.cfg", "shell.cfg", "bios.bin", "NOTICES.TXT")
+              "core.cfg", "shell.cfg", "bios.bin", "NOTICES.TXT", "core.nxi")
 LIMIT = 4 * 1024 * 1024         # of a package on SPUN
 UNPACKED_LIMIT = 16 * 1024 * 1024
 
